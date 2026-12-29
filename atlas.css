@@ -414,8 +414,6 @@ h1{letter-spacing:-.014em}
 #marine .brand img{filter:none}
 #marine header nav button.active{color:white}
 #marine header nav button.active:after{background:var(--y)}
-#marine[open] iframe{animation:open .16s var(--ease)}
-#marine:has(.gate-stage) iframe{animation:none}
 #marine.immersive header{display:none}
 #marine::backdrop{backdrop-filter:none}
 @media(max-width:740px){.spatialMap{grid-template-columns:1fr 1fr;gap:0}.spatialMap>*{min-width:0}}
