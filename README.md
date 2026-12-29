@@ -1,10 +1,10 @@
 # Life Atlas · 生命图谱
 
-[**在线体验**](https://stormy-desert-93m3.here.now/frank/)　·　[蝾螈脑切片](https://stormy-desert-93m3.here.now/frank/#spatial)　·　[生物图鉴](https://stormy-desert-93m3.here.now/frank/#field)　·　[操作指南与数据来源](docs/guide.md)
+[**在线体验**](https://qw1447135133-droid.github.io/life-atlas/)　·　[蝾螈脑切片](https://qw1447135133-droid.github.io/life-atlas/#spatial)　·　[生物图鉴](https://qw1447135133-droid.github.io/life-atlas/#field)　·　[操作指南与数据来源](docs/guide.md)
 
 从一对碱基到一片栖息地，Life Atlas 用可旋转的三维模型、联动图表和分层场景展示不同尺度的生命结构。项目使用 Three.js、WebGL 2 和 Canvas 2D 构建，是受华大生命科学研究院公开研究启发的独立前端作品，未受该机构委托。
 
-[![生命图谱首页，蓝白色 DNA 双螺旋与动态测序峰图](docs/screenshots/genome.jpg)](https://stormy-desert-93m3.here.now/frank/)
+[![生命图谱首页，蓝白色 DNA 双螺旋与动态测序峰图](docs/screenshots/genome.jpg)](https://qw1447135133-droid.github.io/life-atlas/)
 
 ## 交互导览
 
@@ -37,7 +37,11 @@
 |:---:|:---:|
 | [![白天坐在竹林里进食的大熊猫](docs/screenshots/panda.jpg)](docs/screenshots/panda.jpg) | [![夜间在同一片竹林里休息的大熊猫](docs/screenshots/panda-night.jpg)](docs/screenshots/panda-night.jpg) |
 
-## 本地运行
+## 访问与开发
+
+访客可直接打开 [GitHub Pages 展厅](https://qw1447135133-droid.github.io/life-atlas/)，无需下载安装。首次点击会播放背景音乐，右上角的波形按钮可以暂停。
+
+### 本地预览（仅开发时需要）
 
 仓库已包含网页所需的脚本和素材。安装 Git 与 Python 3 后，在终端运行以下命令。
 
@@ -47,7 +51,7 @@ cd life-atlas
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-在支持 WebGL 2 的浏览器中打开 [本机预览](http://127.0.0.1:8765/)。首次点击会播放背景音乐，右上角的波形按钮可以暂停。
+在支持 WebGL 2 的浏览器中打开 [本机预览](http://127.0.0.1:8765/)。
 
 ### 修改源码与离线构建
 
@@ -58,7 +62,7 @@ npm ci
 npm run build
 ```
 
-构建会更新 `app.js` 和 `assets/spatial.js`，并生成可独立打开的 `Life-Atlas.html`。三维模型、点云转场、照片分层和数据处理的实现见[项目结构与重建说明](docs/guide.md#项目结构与重建)。
+GitHub Pages 从 main 分支的根目录直接发布静态文件。修改源码后，请将构建产物和源码一同提交。构建会更新 `app.js` 和 `assets/spatial.js`，并生成可独立打开的 `Life-Atlas.html`。三维模型、点云转场、照片分层和数据处理的实现见[项目结构与重建说明](docs/guide.md#项目结构与重建)。
 
 ## 数据与署名
 
