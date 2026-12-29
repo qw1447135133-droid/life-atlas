@@ -2,9 +2,9 @@
 
 [**在线体验**](https://qw1447135133-droid.github.io/life-atlas/)　·　[蝾螈脑切片](https://qw1447135133-droid.github.io/life-atlas/#spatial)　·　[生物图鉴](https://qw1447135133-droid.github.io/life-atlas/#field)　·　[操作指南与数据来源](docs/guide.md)
 
-从一对碱基到一片栖息地，Life Atlas 用可旋转的三维模型、联动图表和分层场景展示不同尺度的生命结构。项目使用 Three.js、WebGL 2 和 Canvas 2D 构建，是受华大生命科学研究院公开研究启发的独立前端作品，未受该机构委托。
+[![生命图谱首页动态演示，DNA 双螺旋通过点云转场依次变为蝾螈脑和出芽酵母](docs/screenshots/life-atlas.webp)](https://qw1447135133-droid.github.io/life-atlas/)
 
-[![生命图谱首页，蓝白色 DNA 双螺旋与动态测序峰图](docs/screenshots/genome.jpg)](https://qw1447135133-droid.github.io/life-atlas/)
+从一对碱基到一片栖息地，Life Atlas 用可旋转的三维模型、联动图表和分层场景展示不同尺度的生命结构。项目使用 Three.js、WebGL 2 和 Canvas 2D 构建，是受华大生命科学研究院公开研究启发的独立前端作品，未受该机构委托。
 
 ## 交互导览
 
