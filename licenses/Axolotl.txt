@@ -1,0 +1,14 @@
+UNAM Axolotl Atlas, v2.0 (2020)
+MRI- and histologically derived neuroanatomical atlas of the Ambystoma mexicanum (axolotl)
+Ivan Lazcano, Abraham Cisneros-Mejorado, Luis Concha, Juan Jose Ortiez Retana,
+Eduardo A. Garza-Villarreal and Aurea Orozco
+Universidad Nacional Autónoma de México
+https://doi.org/10.5281/zenodo.4595016
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted for Life Atlas from axolotl_template_40micra.nii.gz and
+axolotl_labels_66rois_40micra.nii.gz. The labeled volume was cropped,
+smoothed, segmented into layers, meshed and compressed. Nine MRI sections
+were contrast adjusted and recolored. Cyan dots are simulated for display.
+No expression data from the BGI study are reproduced.

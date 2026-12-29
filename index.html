@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e1edfd"><title>Life Atlas · 生命图谱 | 华大生命科学研究院主题交互作品</title>
+<script defer fetchpriority="high" src="app.js"></script>
+<link rel="icon" href="assets/atlas.svg?v=bgi">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <filter id="brand-ink" color-interpolation-filters="sRGB">
+  <feFlood flood-color="#081e40"/>
+  <feComposite in2="SourceAlpha" operator="in"/>
+ </filter>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.7A9.1 9.1 0 0 1 10.3 3.1 9.1 9.1 0 1 0 20.9 13.7Z"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+</svg>
+<main id="atlas">
+ <div class="grid"></div>
+ <header>
+  <button class="brand" data-go="home" aria-label="华大生命科学研究院 BGI Research · 返回生命图谱首页"><img src="assets/bgi-research.png" alt="华大生命科学研究院 BGI Research" width="159" height="43"></button>
+  <nav aria-label="栏目">
+   <button data-go="dial">导航</button>
+   <button data-go="home">首页</button>
+   <button data-go="lab">数据图谱</button>
+   <button data-go="marine">生物图鉴</button>
+  </nav>
+  <div class="utils">
+   <time></time>
+   <button id="audio" aria-label="背景音乐" aria-pressed="false" title="播放背景音乐《生命脉动》"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>背景音乐</span></button>
+   <span class="divider"></span>
+   <button id="theme" aria-label="蓝晒模式" title="切换到蓝晒模式" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+   <button id="full" aria-label="进入全屏" title="进入全屏"><svg><use href="#expand"/></svg></button>
+   <button class="smallnav" aria-label="栏目导航" data-go="dial"><i data-i="dial"></i></button>
+  </div>
+ </header>
+ <section id="universe" aria-label="互动三维展品">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <canvas id="view" aria-label="拖动旋转三维示意模型" tabindex="0"></canvas>
+  <div class="locator"><svg aria-hidden="true"><path/></svg><button data-go="lab" class="tag"></button><b></b></div>
+  <div class="zoomTools"><button data-go="plus" aria-label="放大模型"><i data-i="plus"></i></button><button data-go="reset" aria-label="复位模型" title="复位模型"><i data-i="reset"></i></button><button data-go="minus" aria-label="缩小模型"><i data-i="minus"></i></button></div>
+  <div class="dragTip"><i data-i="drag"></i> 拖动旋转</div>
+ </section>
+ <section class="intro" aria-live="polite">
+  <div class="eyebrow"><b></b>华大生命科学研究院 <em></em> <span>BGI RESEARCH　/　主题作品</span></div>
+  <h1>GENOME</h1>
+  <div class="topic"><i class="slashes"></i><strong>基因组学</strong><span>人类基因组计划</span></div>
+  <button data-go="lab" class="primary">探索图谱<i data-i="arrow"></i></button>
+ </section>
+ <button id="trace" data-go="lab" aria-label="查看对应数据图谱"><canvas></canvas><span></span></button>
+ <section id="console" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>返回总览</button>
+  <div class="serial"></div><h2></h2><div class="data"></div>
+  <div class="readout"><div><strong></strong><small></small></div><div class="numbers"></div></div>
+  <p class="explain"></p>
+  <button data-go="papers" class="read"><i data-i="book"></i>查看研究背景与来源<i data-i="arrow"></i></button>
+ </section>
+ <div class="bench" hidden>
+  <button data-go="split" class="action"><i data-i="layers"></i><span></span></button>
+  <div class="spreadTrack"><input aria-label="模型展开程度" type="range" min="0" max="100" value="0" id="spread"></div>
+  <output id="amount" for="spread">0%</output>
+ </div>
+ <footer>
+  <div class="line"></div>
+  <button class="soft" data-go="guide"><i data-i="keys"></i>操作指南</button>
+  <div id="rail" role="group" aria-label="研究方向"></div>
+  <button class="soft" data-go="tools" aria-controls="tools" aria-expanded="false"><i data-i="cube"></i>模型工具<i data-i="up"></i></button>
+ </footer>
+ <aside id="tools" hidden>
+  <button data-go="split"><i data-i="layers"></i><span></span><kbd>C</kbd></button>
+  <button data-go="surface" aria-keyshortcuts="V" title="切换到3D点云"><i data-i="cloud"></i><span>3D点云</span><kbd aria-hidden="true">V</kbd></button>
+  <button data-go="reset"><i data-i="reset"></i>视角复位<kbd>R</kbd></button>
+  <button data-go="export"><i data-i="pic"></i>导出图版<kbd>S</kbd></button>
+  <button class="switch" data-go="pause" aria-pressed="true">自动播放<i></i></button>
+  <button class="switch" data-go="quiet" aria-pressed="false">精简背景<i></i></button>
+ </aside>
+ <canvas id="water" aria-hidden="true"></canvas>
+ <div id="feedback" role="status"></div>
+</main>
+<dialog id="panel"><div class="sheet"><button data-go="close" aria-label="关闭" class="close"><i data-i="close"></i></button>
+ <div id="section"></div></div></dialog>
+<dialog id="wheel" aria-label="栏目导航"><div class="wheel-top"><strong><i data-i="dial"></i>栏目导航</strong><button class="close" data-go="close" aria-label="关闭导航"><i data-i="close"></i></button></div>
+ <div id="dialFace">
+  <svg id="helix" viewBox="-500 -500 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="sectors"></div>
+  <button id="core" tabindex="-1"><span class="cell-body"><img data-src="assets/nav-cell.webp" alt="" draggable="false"><canvas aria-hidden="true"></canvas></span></button>
+ </div>
+ <p>点击栏目或拖动选择<span>方向键切换 · Enter 进入</span></p>
+</dialog>
+<dialog id="marine" aria-label="生物图鉴"><div class="grid" aria-hidden="true"></div><iframe title="生物图鉴 · 野生哺乳动物取景器" allow="fullscreen"></iframe></dialog>
+<div class="gate-stage" aria-hidden="true"><canvas id="iris" hidden></canvas></div>
+<audio id="sea" src="assets/life-pulse.mp3" loop preload="none"></audio>
+</body></html>
